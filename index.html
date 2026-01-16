@@ -23,16 +23,8 @@ body{
   inset:0;
   background:
     linear-gradient(135deg,#000 0%,#050505 45%,#000 75%),
-    repeating-linear-gradient(
-      0deg,
-      rgba(255,255,255,.04) 0 1px,
-      transparent 1px 120px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      rgba(255,255,255,.04) 0 1px,
-      transparent 1px 120px
-    );
+    repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 120px),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 120px);
   z-index:-5;
 }
 
@@ -101,85 +93,80 @@ main{
   50%{transform:translateY(-10px)}
 }
 
-/* ===== GLOW TAGLINE ===== */
 .tagline{
   margin-top:18px;
   font-size:34px;
   letter-spacing:6px;
-  position:relative;
   animation:glowPulse 2.5s ease-in-out infinite;
 }
 
 @keyframes glowPulse{
-  0%{
-    text-shadow:
-      0 0 10px rgba(255,255,255,.4),
-      0 0 30px rgba(180,220,255,.2);
-  }
-  50%{
-    text-shadow:
-      0 0 20px rgba(255,255,255,.9),
-      0 0 60px rgba(180,220,255,.7);
-  }
-  100%{
-    text-shadow:
-      0 0 10px rgba(255,255,255,.4),
-      0 0 30px rgba(180,220,255,.2);
-  }
+  0%{text-shadow:0 0 10px #fff4,0 0 30px #b4dcff33}
+  50%{text-shadow:0 0 20px #fff,0 0 60px #b4dcffaa}
+  100%{text-shadow:0 0 10px #fff4,0 0 30px #b4dcff33}
 }
 
 /* ===== BUTTON ===== */
-.buttons{
-  margin-top:60px;
-  display:flex;
-  justify-content:center;
-}
+.buttons{margin-top:60px;display:flex;justify-content:center}
 
 .btn{
-  width:260px;
-  height:62px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
+  width:260px;height:62px;
+  display:flex;align-items:center;justify-content:center;
   border-radius:10px;
   border:1px solid rgba(255,255,255,.6);
   background:rgba(0,0,0,.45);
-  color:#fff;
-  text-decoration:none;
-  font-size:18px;
-  letter-spacing:4px;
+  color:#fff;text-decoration:none;
+  font-size:18px;letter-spacing:4px;
   backdrop-filter:blur(10px);
   transition:.3s;
 }
-
-.btn:hover{
-  background:#fff;
-  color:#000;
-}
+.btn:hover{background:#fff;color:#000}
 
 /* ===== MUSIC BAR ===== */
 .musicbar{
   position:fixed;
-  bottom:18px;
+  bottom:32px; /* ขยับขึ้นจาก footer */
   left:50%;
   transform:translateX(-50%);
-  width:340px;
-  height:40px;
+  width:360px;
+  height:42px;
   border-radius:999px;
-  background:rgba(0,0,0,.55);
-  border:1px solid rgba(255,255,255,.4);
+  background:rgba(20,20,20,.75);
+  border:1px solid rgba(255,255,255,.35);
   display:flex;
   align-items:center;
   gap:12px;
-  padding:0 18px;
-  backdrop-filter:blur(10px);
+  padding:0 16px;
+  backdrop-filter:blur(12px);
+}
+
+.musicbar button{
+  background:none;
+  border:none;
+  color:#fff;
+  font-size:14px;
   cursor:pointer;
+  opacity:.85;
+}
+.musicbar button:hover{opacity:1}
+
+.musicbar input[type=range]{
+  -webkit-appearance:none;
+  width:140px;
+  height:4px;
+  background:#555;
+  border-radius:4px;
+}
+.musicbar input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;
+  width:12px;height:12px;
+  border-radius:50%;
+  background:#fff;
 }
 
 .musicbar span{
   font-size:11px;
-  letter-spacing:2px;
-  opacity:.85;
+  opacity:.7;
 }
 
 /* ===== FOOTER ===== */
@@ -195,29 +182,27 @@ footer{
 
 <body>
 
-<!-- YOUTUBE MUSIC -->
 <iframe id="yt"
 src="https://www.youtube.com/embed/VQxLye5gRgs?start=32&autoplay=1&mute=1&controls=0&loop=1&playlist=VQxLye5gRgs"
 allow="autoplay"
 style="display:none"></iframe>
 
-<div id="bg"></div>
-<div id="lines"></div>
-<div id="water"></div>
-<div id="noise"></div>
+<div id="bg"></div><div id="lines"></div><div id="water"></div><div id="noise"></div>
 <canvas id="snow"></canvas>
 
 <main>
   <div class="logo">DAECILION'S</div>
   <div class="tagline">WEAPON NEVERLOSE</div>
-
   <div class="buttons">
-    <a class="btn" href="#" target="_blank">MEMBER</a>
+    <a class="btn" href="https://gang.fivemlist.info/dclstyle" target="_blank">MEMBER</a>
   </div>
 </main>
 
-<div class="musicbar" id="musicBtn">
-  ▶ <span>Designed By Lord Oreo © 2025</span>
+<div class="musicbar">
+  <button id="playBtn">▶</button>
+  <button id="muteBtn">🔊</button>
+  <input id="volume" type="range" min="0" max="100" value="60">
+  <span>Designed By Lord Oreo © 2025</span>
 </div>
 
 <footer>
@@ -241,31 +226,51 @@ setInterval(()=>{
   x.clearRect(0,0,c.width,c.height);
   x.fillStyle="rgba(255,255,255,.8)";
   flakes.forEach(f=>{
-    x.beginPath();
-    x.arc(f.x,f.y,f.r,0,Math.PI*2);
-    x.fill();
-    f.y+=f.s;
-    f.x+=Math.sin(f.y*0.01)*0.3;
+    x.beginPath();x.arc(f.x,f.y,f.r,0,Math.PI*2);x.fill();
+    f.y+=f.s;f.x+=Math.sin(f.y*0.01)*0.3;
     if(f.y>c.height){f.y=0;f.x=Math.random()*c.width}
   });
 },30);
 
 /* ===== MUSIC ===== */
 const yt=document.getElementById("yt");
-const btn=document.getElementById("musicBtn");
-let on=false;
+const playBtn=document.getElementById("playBtn");
+const muteBtn=document.getElementById("muteBtn");
+const volume=document.getElementById("volume");
+let playing=false, muted=true;
 
 document.body.addEventListener("click",()=>{
-  if(!on){
-    yt.src=yt.src.replace("mute=1","mute=0");
-    on=true;
-  }
+  if(muted){yt.src=yt.src.replace("mute=1","mute=0");muted=false;}
 },{once:true});
 
-btn.onclick=()=>{
-  yt.src=yt.src.includes("mute=0")
-    ? yt.src.replace("mute=0","mute=1")
-    : yt.src.replace("mute=1","mute=0");
+playBtn.onclick=()=>{
+  if(playing){
+    yt.src=yt.src.replace("mute=0","mute=1");
+    playBtn.textContent="▶";
+  }else{
+    yt.src=yt.src.replace("mute=1","mute=0");
+    playBtn.textContent="⏸";
+  }
+  playing=!playing;
+};
+
+muteBtn.onclick=()=>{
+  if(muted){
+    yt.src=yt.src.replace("mute=1","mute=0");
+    muteBtn.textContent="🔊";
+  }else{
+    yt.src=yt.src.replace("mute=0","mute=1");
+    muteBtn.textContent="🔇";
+  }
+  muted=!muted;
+};
+
+volume.oninput=()=>{
+  if(volume.value==0 && !muted){
+    yt.src=yt.src.replace("mute=0","mute=1");
+    muteBtn.textContent="🔇";
+    muted=true;
+  }
 };
 </script>
 
