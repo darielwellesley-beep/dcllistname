@@ -5,70 +5,48 @@
 <title>DAECILION'S</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%}
 
 body{
-  background:#000;
+  background:#0c0f12;
   color:#fff;
-  font-family:Arial Black, Impact, sans-serif;
+  font-family:'Orbitron',Arial Black,Impact,sans-serif;
   overflow:hidden;
   text-align:center;
 }
 
-/* ===== BG CORE ===== */
-#bg{
-  position:fixed;
-  inset:0;
-  background:
-    linear-gradient(135deg,#000 0%,#050505 45%,#000 75%),
-    repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 120px),
-    repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 120px);
-  z-index:-5;
-}
-
-#lines{
-  position:fixed;
-  inset:0;
-  background:
-    repeating-linear-gradient(45deg,transparent 0 70px,rgba(255,255,255,.03) 70px 71px),
-    repeating-linear-gradient(-45deg,transparent 0 100px,rgba(255,255,255,.03) 100px 101px);
-  opacity:.35;
-  z-index:-4;
-}
-
-#water{
+/* ===== DARK FLAG BG ===== */
+#flag{
   position:fixed;
   inset:-20%;
   background:
-    radial-gradient(circle at 30% 30%, rgba(255,255,255,.12), transparent 40%),
-    radial-gradient(circle at 70% 60%, rgba(255,255,255,.1), transparent 45%);
-  filter:blur(20px);
-  animation:waterMove 14s linear infinite;
-  z-index:-3;
+    linear-gradient(120deg,#1b1f24 0%,#2a2f36 40%,#1a1d22 75%),
+    repeating-linear-gradient(
+      -15deg,
+      rgba(255,255,255,.04) 0 1px,
+      transparent 1px 120px
+    );
+  filter:blur(18px);
+  animation:flagMove 18s ease-in-out infinite;
+  z-index:-4;
 }
-
-@keyframes waterMove{
+@keyframes flagMove{
   0%{transform:translate(0,0)}
   50%{transform:translate(-3%,2%)}
   100%{transform:translate(0,0)}
 }
 
+/* ===== NOISE ===== */
 #noise{
   position:fixed;
   inset:0;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
   mix-blend-mode:overlay;
-  z-index:-2;
-}
-
-/* ===== SNOW ===== */
-canvas{
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:-1;
+  z-index:-3;
 }
 
 /* ===== MAIN ===== */
@@ -80,59 +58,69 @@ main{
   width:100%;
 }
 
+/* ===== LOGO ===== */
 .logo{
-  font-size:96px;
+  font-size:92px;
   letter-spacing:10px;
   font-weight:900;
+  background:linear-gradient(180deg,#cfffff 0%,#63e7ff 55%,#1aaed6 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:
+    0 0 30px rgba(120,220,255,.55),
+    0 0 60px rgba(0,140,200,.35);
   animation:logoFloat 4s ease-in-out infinite;
-  text-shadow:0 0 30px rgba(255,255,255,.6);
 }
-
 @keyframes logoFloat{
   0%,100%{transform:translateY(0)}
   50%{transform:translateY(-10px)}
 }
 
 .tagline{
-  margin-top:18px;
-  font-size:34px;
+  margin-top:20px;
+  font-size:28px;
   letter-spacing:6px;
-  animation:glowPulse 2.5s ease-in-out infinite;
-}
-
-@keyframes glowPulse{
-  0%{text-shadow:0 0 10px #fff4,0 0 30px #b4dcff33}
-  50%{text-shadow:0 0 20px #fff,0 0 60px #b4dcffaa}
-  100%{text-shadow:0 0 10px #fff4,0 0 30px #b4dcff33}
+  color:#cfd8df;
+  opacity:.85;
 }
 
 /* ===== BUTTON ===== */
-.buttons{margin-top:60px;display:flex;justify-content:center}
-
+.buttons{
+  margin-top:60px;
+  display:flex;
+  justify-content:center;
+}
 .btn{
   width:260px;height:62px;
-  display:flex;align-items:center;justify-content:center;
-  border-radius:10px;
-  border:1px solid rgba(255,255,255,.6);
-  background:rgba(0,0,0,.45);
-  color:#fff;text-decoration:none;
-  font-size:18px;letter-spacing:4px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.45);
+  background:rgba(15,18,22,.75);
+  color:#eaf7ff;
+  text-decoration:none;
+  font-size:18px;
+  letter-spacing:4px;
   backdrop-filter:blur(10px);
   transition:.3s;
 }
-.btn:hover{background:#fff;color:#000}
+.btn:hover{
+  background:#eaf7ff;
+  color:#000;
+}
 
 /* ===== MUSIC BAR ===== */
 .musicbar{
   position:fixed;
-  bottom:32px; /* ขยับขึ้นจาก footer */
+  bottom:32px;
   left:50%;
   transform:translateX(-50%);
   width:360px;
   height:42px;
   border-radius:999px;
-  background:rgba(20,20,20,.75);
-  border:1px solid rgba(255,255,255,.35);
+  background:rgba(15,18,22,.85);
+  border:1px solid rgba(255,255,255,.25);
   display:flex;
   align-items:center;
   gap:12px;
@@ -161,18 +149,18 @@ main{
   -webkit-appearance:none;
   width:12px;height:12px;
   border-radius:50%;
-  background:#fff;
+  background:#eaf7ff;
 }
 
 .musicbar span{
   font-size:11px;
-  opacity:.7;
+  opacity:.6;
 }
 
 /* ===== FOOTER ===== */
 footer{
   position:fixed;
-  bottom:4px;
+  bottom:6px;
   width:100%;
   font-size:10px;
   opacity:.45;
@@ -187,8 +175,8 @@ src="https://www.youtube.com/embed/VQxLye5gRgs?start=32&autoplay=1&mute=1&contro
 allow="autoplay"
 style="display:none"></iframe>
 
-<div id="bg"></div><div id="lines"></div><div id="water"></div><div id="noise"></div>
-<canvas id="snow"></canvas>
+<div id="flag"></div>
+<div id="noise"></div>
 
 <main>
   <div class="logo">DAECILION'S</div>
@@ -210,29 +198,6 @@ style="display:none"></iframe>
 </footer>
 
 <script>
-/* ===== SNOW ===== */
-const c=document.getElementById("snow"),x=c.getContext("2d");
-function resize(){c.width=innerWidth;c.height=innerHeight}
-resize();onresize=resize;
-
-let flakes=[...Array(140)].map(()=>({
-  x:Math.random()*c.width,
-  y:Math.random()*c.height,
-  r:Math.random()*2+1,
-  s:Math.random()*0.6+0.4
-}));
-
-setInterval(()=>{
-  x.clearRect(0,0,c.width,c.height);
-  x.fillStyle="rgba(255,255,255,.8)";
-  flakes.forEach(f=>{
-    x.beginPath();x.arc(f.x,f.y,f.r,0,Math.PI*2);x.fill();
-    f.y+=f.s;f.x+=Math.sin(f.y*0.01)*0.3;
-    if(f.y>c.height){f.y=0;f.x=Math.random()*c.width}
-  });
-},30);
-
-/* ===== MUSIC ===== */
 const yt=document.getElementById("yt");
 const playBtn=document.getElementById("playBtn");
 const muteBtn=document.getElementById("muteBtn");
